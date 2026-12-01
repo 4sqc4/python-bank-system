@@ -1,4 +1,5 @@
 from datetime import datetime
+from math import isfinite
 
 class Bank:
     def __init__(self):
@@ -6,6 +7,8 @@ class Bank:
         self.clients = {} 
 
     def add_client(self, client):
+        if client.id in self.clients:
+            raise ValueError("Клиент с таким ID уже существует")
         self.clients[client.id] = client
 
     # ВОТ ЭТОТ МЕТОД ТЕБЕ НУЖНО ДОБАВИТЬ:
@@ -24,7 +27,9 @@ class Bank:
             print("Неверный пароль.")
 
     def check_transaction(self, amount):
-        if amount > 100000:
+        if not isfinite(amount) or amount <= 0:
+            print("[ERROR] Некорректная сумма")
+        elif amount > 100000:
             print("[ALARM] Подозрительная сумма!")
         else:
             print("[OK] Операция разрешена.")
